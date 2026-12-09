@@ -102,7 +102,7 @@
       <AssemblyReference>System.IO.FileSystem.DriveInfo</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="Outlook_SaveExcelAttachments" sap:VirtualizedContainerService.HintSize="765,789" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="Outlook_SaveExcelAttachments" sap:VirtualizedContainerService.HintSize="2088,1154.04" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
       <Variable x:TypeArguments="x:Int32" Name="emailIndex" />
     </Sequence.Variables>
@@ -124,7 +124,7 @@
                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
-            <ui:SaveMailAttachments Attachments="{x:Null}" ResourceAttachments="{x:Null}" DisplayName="Save Email Attachments - All Attachements" ExcludeInlineAttachments="True" Filter=".*\.(xls|xlsm|xltm|xlsx|xltx)$" FolderPath="[Path.Combine(in_config(&quot;AttachmentsFolderPath&quot;).ToString, String.Format(&quot;email{0}&quot;,CStr(emailIndex+1)))]" sap:VirtualizedContainerService.HintSize="382,218" sap2010:WorkflowViewState.IdRef="SaveMailAttachments_2" Message="[currentOrderEmail]" OverwriteExisting="False" />
+            <ui:SaveMailAttachments Attachments="{x:Null}" ResourceAttachments="{x:Null}" DisplayName="Save Email Attachments - All Attachements" ExcludeInlineAttachments="True" Filter="[in_config(&quot;Outlook_ExcelAttachmentsFilter&quot;).ToString]" FolderPath="[Path.Combine(in_config(&quot;AttachmentsFolderPath&quot;).ToString, String.Format(&quot;email{0}&quot;,CStr(emailIndex+1)))]" sap:VirtualizedContainerService.HintSize="382,218" sap2010:WorkflowViewState.IdRef="SaveMailAttachments_2" Message="[currentOrderEmail]" OverwriteExisting="False" />
           </Sequence>
         </ActivityAction>
       </ui:ForEach.Body>

@@ -6,7 +6,7 @@
   "dependencies": {
     "UiPath.Excel.Activities": "[2.24.4]",
     "UiPath.Mail.Activities": "[2.12.10]",
-    "UiPath.System.Activities": "[24.10.8]",
+    "UiPath.System.Activities": "[26.10.2]",
     "UiPath.Testing.Activities": "[24.10.4]",
     "UiPath.UIAutomation.Activities": "[24.10.14]"
   },

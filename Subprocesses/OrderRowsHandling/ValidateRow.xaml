@@ -92,7 +92,7 @@
       <AssemblyReference>System.Runtime.Numerics</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="ValidateRow" sap:VirtualizedContainerService.HintSize="1081,3645" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="ValidateRow" sap:VirtualizedContainerService.HintSize="1023,3645" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
       <Variable x:TypeArguments="x:Int32" Name="minPrice" />
       <Variable x:TypeArguments="x:Int32" Name="maxPrice" />
@@ -112,7 +112,7 @@
         <InArgument x:TypeArguments="x:Boolean">True</InArgument>
       </Assign.Value>
     </Assign>
-    <If Condition="[Not in_config(&quot;WebsiteCategories&quot;).toString.Split(&quot;,&quot;c).Select(Function(s) s.Trim.ToLower).ToList().Contains( in_orderRow(&quot;category&quot;).ToString.Trim.ToLower )]" DisplayName="If - Invalid Category" sap:VirtualizedContainerService.HintSize="547,492" sap2010:WorkflowViewState.IdRef="If_1">
+    <If Condition="[Not in_config(&quot;WebsiteCategories&quot;).toString.Split(&quot;,&quot;c).Select(Function(s) s.Trim.ToLower).ToList().Contains( in_orderRow(in_config(&quot;Excel_CategoryColumn&quot;).ToString).ToString.Trim.ToLower )]" DisplayName="If - Invalid Category" sap:VirtualizedContainerService.HintSize="547,492" sap2010:WorkflowViewState.IdRef="If_1">
       <If.Then>
         <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="513,231" sap2010:WorkflowViewState.IdRef="Sequence_2">
           <sap:WorkflowViewStateService.ViewState>
@@ -137,8 +137,8 @@
                   </ui:AssignOperation.To>
                   <ui:AssignOperation.Value>
                     <InArgument x:TypeArguments="x:String" xml:space="preserve">[If(String.IsNullOrEmpty(out_details), 
-	"Invalid category",
-	String.Format("{0}{1}Invalid category", out_details, Environment.NewLine)
+	in_config("StatusDetails_InvalidCategory").ToString,
+	String.Format("{0}{1}{2}", out_details, Environment.NewLine, in_config("StatusDetails_InvalidCategory").ToString)
 )]</InArgument>
                   </ui:AssignOperation.Value>
                 </ui:AssignOperation>
@@ -157,7 +157,7 @@
         </Sequence>
       </If.Else>
     </If>
-    <If Condition="[String.IsNullOrEmpty(in_orderRow(&quot;brand&quot;).ToString)]" DisplayName="If - Brand Is Empty" sap:VirtualizedContainerService.HintSize="547,492" sap2010:WorkflowViewState.IdRef="If_6">
+    <If Condition="[String.IsNullOrEmpty(in_orderRow(in_config(&quot;Excel_BrandColumn&quot;).ToString).ToString)]" DisplayName="If - Brand Is Empty" sap:VirtualizedContainerService.HintSize="547,492" sap2010:WorkflowViewState.IdRef="If_6">
       <If.Then>
         <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="513,231" sap2010:WorkflowViewState.IdRef="Sequence_12">
           <sap:WorkflowViewStateService.ViewState>
@@ -182,8 +182,8 @@
                   </ui:AssignOperation.To>
                   <ui:AssignOperation.Value>
                     <InArgument x:TypeArguments="x:String" xml:space="preserve">[If(String.IsNullOrEmpty(out_details), 
-	"Brand missing",
-	String.Format("{0}{1}Brand missing", out_details, Environment.NewLine)
+	in_config("StatusDetails_InvalidBrand").ToString,
+	String.Format("{0}{1}{2}", out_details, Environment.NewLine, in_config("StatusDetails_InvalidBrand").ToString)
 )]</InArgument>
                   </ui:AssignOperation.Value>
                 </ui:AssignOperation>
@@ -202,7 +202,7 @@
         </Sequence>
       </If.Else>
     </If>
-    <If Condition="[Not Integer.TryParse(in_orderRow(&quot;qty&quot;).ToString.Trim, New Int32) OrElse &#xA;CInt(in_orderRow(&quot;qty&quot;).ToString.Trim) &lt;= 0]" DisplayName="If - Invalid Quantity" sap:VirtualizedContainerService.HintSize="547,492" sap2010:WorkflowViewState.IdRef="If_2">
+    <If Condition="[Not Integer.TryParse(in_orderRow(in_config(&quot;Excel_QuantityColumn&quot;).ToString).ToString.Trim, New Int32) OrElse &#xA;CInt(in_orderRow(in_config(&quot;Excel_QuantityColumn&quot;).ToString).ToString.Trim) &lt;= 0]" DisplayName="If - Invalid Quantity" sap:VirtualizedContainerService.HintSize="547,492" sap2010:WorkflowViewState.IdRef="If_2">
       <If.Then>
         <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="513,231" sap2010:WorkflowViewState.IdRef="Sequence_4">
           <sap:WorkflowViewStateService.ViewState>
@@ -227,8 +227,8 @@
                   </ui:AssignOperation.To>
                   <ui:AssignOperation.Value>
                     <InArgument x:TypeArguments="x:String" xml:space="preserve">[If(String.IsNullOrEmpty(out_details), 
-	"Invalid quantity",
-	String.Format("{0}{1}Invalid quantity", out_details, Environment.NewLine)
+	in_config("StatusDetails_InvalidQuantity").ToString,
+	String.Format("{0}{1}{2}", out_details, Environment.NewLine, in_config("StatusDetails_InvalidQuantity").ToString)
 )]</InArgument>
                   </ui:AssignOperation.Value>
                 </ui:AssignOperation>
@@ -247,7 +247,7 @@
         </Sequence>
       </If.Else>
     </If>
-    <If Condition="[Not Integer.TryParse(in_orderRow(&quot;min price per unit&quot;).ToString.Trim, New Int32) OrElse &#xA;CInt(in_orderRow(&quot;min price per unit&quot;).ToString.Trim) &lt; 0]" DisplayName="If - Invalid Min Price" sap:VirtualizedContainerService.HintSize="547,599" sap2010:WorkflowViewState.IdRef="If_3">
+    <If Condition="[Not Integer.TryParse(in_orderRow(in_config(&quot;Excel_MinPriceColumn&quot;).ToString).ToString.Trim, New Int32) OrElse &#xA;CInt(in_orderRow(in_config(&quot;Excel_MinPriceColumn&quot;).ToString).ToString.Trim) &lt; 0]" DisplayName="If - Invalid Min Price" sap:VirtualizedContainerService.HintSize="547,599" sap2010:WorkflowViewState.IdRef="If_3">
       <If.Then>
         <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="513,262" sap2010:WorkflowViewState.IdRef="Sequence_6">
           <sap:WorkflowViewStateService.ViewState>
@@ -280,8 +280,8 @@
                   </ui:AssignOperation.To>
                   <ui:AssignOperation.Value>
                     <InArgument x:TypeArguments="x:String" xml:space="preserve">[If(String.IsNullOrEmpty(out_details), 
-	"Invalid min price per unit",
-	String.Format("{0}{1}Invalid min price per unit", out_details, Environment.NewLine)
+	in_config("StatusDetails_InvalidMinPrice").ToString,
+	String.Format("{0}{1}Invalid min price per unit", out_details, Environment.NewLine, in_config("StatusDetails_InvalidMinPrice").ToString)
 )]</InArgument>
                   </ui:AssignOperation.Value>
                 </ui:AssignOperation>
@@ -302,13 +302,13 @@
               <OutArgument x:TypeArguments="x:Int32">[minPrice]</OutArgument>
             </Assign.To>
             <Assign.Value>
-              <InArgument x:TypeArguments="x:Int32">[CInt(in_orderRow("min price per unit").ToString.Trim)]</InArgument>
+              <InArgument x:TypeArguments="x:Int32">[CInt(in_orderRow(in_config("Excel_MinPriceColumn").ToString).ToString.Trim)]</InArgument>
             </Assign.Value>
           </Assign>
         </Sequence>
       </If.Else>
     </If>
-    <If Condition="[Not Integer.TryParse(in_orderRow(&quot;max price per unit&quot;).ToString.Trim, New Int32) OrElse &#xA;CInt(in_orderRow(&quot;max price per unit&quot;).ToString.Trim) &lt; 0]" DisplayName="If - Invalid Max Price" sap:VirtualizedContainerService.HintSize="547,599" sap2010:WorkflowViewState.IdRef="If_4">
+    <If Condition="[Not Integer.TryParse(in_orderRow(in_config(&quot;Excel_MaxPriceColumn&quot;).ToString).ToString.Trim, New Int32) OrElse &#xA;CInt(in_orderRow(in_config(&quot;Excel_MaxPriceColumn&quot;).ToString).ToString.Trim) &lt; 0]" DisplayName="If - Invalid Max Price" sap:VirtualizedContainerService.HintSize="547,599" sap2010:WorkflowViewState.IdRef="If_4">
       <If.Then>
         <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="513,262" sap2010:WorkflowViewState.IdRef="Sequence_9">
           <sap:WorkflowViewStateService.ViewState>
@@ -341,8 +341,8 @@
                   </ui:AssignOperation.To>
                   <ui:AssignOperation.Value>
                     <InArgument x:TypeArguments="x:String" xml:space="preserve">[If(String.IsNullOrEmpty(out_details), 
-	"Invalid max price per unit",
-	String.Format("{0}{1}Invalid max price per unit", out_details, Environment.NewLine)
+	in_config("StatusDetails_InvalidMaxPrice").ToString,
+	String.Format("{0}{1}{2}", out_details, Environment.NewLine, in_config("StatusDetails_InvalidMaxPrice").ToString)
 )]</InArgument>
                   </ui:AssignOperation.Value>
                 </ui:AssignOperation>
@@ -363,7 +363,7 @@
               <OutArgument x:TypeArguments="x:Int32">[maxPrice]</OutArgument>
             </Assign.To>
             <Assign.Value>
-              <InArgument x:TypeArguments="x:Int32">[CInt(in_orderRow("max price per unit").ToString.Trim)]</InArgument>
+              <InArgument x:TypeArguments="x:Int32">[CInt(in_orderRow(in_config("Excel_MaxPriceColumn").ToString).ToString.Trim)]</InArgument>
             </Assign.Value>
           </Assign>
         </Sequence>
@@ -394,8 +394,8 @@
                   </ui:AssignOperation.To>
                   <ui:AssignOperation.Value>
                     <InArgument x:TypeArguments="x:String" xml:space="preserve">[If(String.IsNullOrEmpty(out_details), 
-	"Invalid price interval",
-	String.Format("{0}{1}Invalid price interval", out_details, Environment.NewLine)
+	in_config("StatusDetails_InvalidInterval").ToString,
+	String.Format("{0}{1}Invalid price interval", out_details, Environment.NewLine, in_config("StatusDetails_InvalidInterval").ToString)
 )]</InArgument>
                   </ui:AssignOperation.Value>
                 </ui:AssignOperation>

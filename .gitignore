@@ -1,0 +1,18 @@
+# UiPath local cache, logs, and packages
+.local/
+*.nupkg
+
+# Exception screenshots (keep placeholder)
+Exceptions_Screenshots/*
+!Exceptions_Screenshots/placeholder.txt
+
+# Runtime data (keep placeholders and Config.xlsx)
+Data/Temp/
+Data/Input/*
+!Data/Input/placeholder.txt
+Data/Output/*
+!Data/Output/placeholder.txt
+
+# Excel temporary lock files
+~$*.xlsx
+~$*.xls
